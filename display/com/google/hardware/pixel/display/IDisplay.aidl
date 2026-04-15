@@ -337,8 +337,6 @@ interface IDisplay {
      *
      * @return true if the callback of proximity sensor state is supported
      *         false if not supported.
-     *
-     * @deprecated This method is not used with the DisplayModeRequest callback.
      */
     boolean isProximitySensorStateCallbackSupported();
 
@@ -346,8 +344,6 @@ interface IDisplay {
      * Register the callback function for proximity sensor state change (active/inactive)
      *
      * @param callback instance of the IDisplayProximitySensorCallback
-     *
-     * @deprecated This method is replaced by registerDisplayModeRequestCallback.
      */
     void registerProximitySensorStateChangeCallback(in IDisplayProximitySensorCallback callback);
 
