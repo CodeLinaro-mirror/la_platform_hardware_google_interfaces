@@ -61,13 +61,7 @@ interface IDisplay {
   com.google.hardware.pixel.display.HistogramErrorCode unregisterHistogram(in IBinder token);
   int setFixedTe2Rate(in int rateHz);
   @nullable com.google.hardware.pixel.display.DisplayStats queryStats(in com.google.hardware.pixel.display.DisplayStats.Tag tag);
-  /**
-   * @deprecated This method is not used with the DisplayModeRequest callback.
-   */
   boolean isProximitySensorStateCallbackSupported();
-  /**
-   * @deprecated This method is replaced by registerDisplayModeRequestCallback.
-   */
   void registerProximitySensorStateChangeCallback(in com.google.hardware.pixel.display.IDisplayProximitySensorCallback callback);
   int setFixedTe2Frequency(in int freqHz);
   void setPwmMode(in com.google.hardware.pixel.display.PwmMode mode);
