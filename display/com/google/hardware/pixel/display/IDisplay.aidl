@@ -33,6 +33,7 @@ import com.google.hardware.pixel.display.IHistogramObserver;
 import com.google.hardware.pixel.display.IrcMode;
 import com.google.hardware.pixel.display.IrcModeCapability;
 import com.google.hardware.pixel.display.LbeState;
+import com.google.hardware.pixel.display.DeviceOperatingConditions;
 import com.google.hardware.pixel.display.PanelCalibrationStatus;
 import com.google.hardware.pixel.display.Priority;
 import com.google.hardware.pixel.display.PwmMode;
@@ -476,4 +477,20 @@ interface IDisplay {
      *                false to disable.
      */
     void setScreenContextLoggingEnabled(in boolean enabled);
+
+    /**
+     * Return true if the HWC requires an unconditional lux stream for features like
+     * Lite VRR and Ambient TM.
+     *
+     * @return true if HWC requires unconditional lux stream.
+     */
+    boolean isLuxStreamRequested();
+
+    /**
+     * Passes system telemetry to the HAL so HWC can make decisions to allow
+     * HWC to account for them when making decisions for various policies.
+     *
+     * @param params system telemetry state.
+     */
+    void setDeviceOperatingConditions(in DeviceOperatingConditions params);
 }
