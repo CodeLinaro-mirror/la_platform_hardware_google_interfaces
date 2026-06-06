@@ -69,4 +69,14 @@ interface IDisplay {
   int setDozeType(in com.google.hardware.pixel.display.DozeType type);
   void setIrcMode(in com.google.hardware.pixel.display.IrcMode mode);
   int setCvMode(in boolean enabled, in int intensity);
+  int setMinMode(in boolean active);
+  com.google.hardware.pixel.display.IrcModeCapability getIrcModeCapability();
+  com.google.hardware.pixel.display.IHistogramObserver createHistogramObserver(in String name, in com.google.hardware.pixel.display.IHistogramCallback callback);
+  void setFeatureFlag(in com.google.hardware.pixel.display.DisplayFeatureFlag updatedFlag);
+  void registerDisplayModeRequestCallback(in com.google.hardware.pixel.display.IDisplayDisplayModeRequestCallback callback);
+  oneway void setDisplaySsc(in boolean enable);
+  oneway void setPreferredDisplayFreq(com.google.hardware.pixel.display.DisplayConfigType configType, in int[] freqsKHz);
+  void setScreenContextLoggingEnabled(in boolean enabled);
+  boolean isLuxStreamRequested();
+  void setDeviceOperatingConditions(in com.google.hardware.pixel.display.DeviceOperatingConditions params);
 }

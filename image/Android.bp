@@ -17,7 +17,6 @@ aidl_interface {
     include_dirs: ["frameworks/base/core/java"],
 
     stability: "vintf",
-
     backend: {
         cpp: {
             enabled: false,
@@ -38,4 +37,12 @@ aidl_interface {
             min_sdk_version: "29",
         },
     },
+    versions_with_info: [
+        {
+            version: "1",
+            imports: ["android.hardware.graphics.common-V7"],
+        },
+    ],
+    frozen: true,
+
 }

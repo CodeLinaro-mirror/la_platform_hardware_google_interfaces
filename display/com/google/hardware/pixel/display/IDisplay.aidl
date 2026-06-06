@@ -17,6 +17,8 @@
 package com.google.hardware.pixel.display;
 import android.hardware.common.NativeHandle;
 import android.hardware.graphics.common.Rect;
+import com.google.hardware.pixel.display.DisplayFeatureFlag;
+import com.google.hardware.pixel.display.DisplayConfigType;
 import com.google.hardware.pixel.display.DisplayStats;
 import com.google.hardware.pixel.display.DozeType;
 import com.google.hardware.pixel.display.HbmState;
@@ -25,8 +27,13 @@ import com.google.hardware.pixel.display.HistogramConfig;
 import com.google.hardware.pixel.display.HistogramErrorCode;
 import com.google.hardware.pixel.display.HistogramPos;
 import com.google.hardware.pixel.display.IDisplayProximitySensorCallback;
+import com.google.hardware.pixel.display.IDisplayDisplayModeRequestCallback;
+import com.google.hardware.pixel.display.IHistogramCallback;
+import com.google.hardware.pixel.display.IHistogramObserver;
 import com.google.hardware.pixel.display.IrcMode;
+import com.google.hardware.pixel.display.IrcModeCapability;
 import com.google.hardware.pixel.display.LbeState;
+import com.google.hardware.pixel.display.DeviceOperatingConditions;
 import com.google.hardware.pixel.display.PanelCalibrationStatus;
 import com.google.hardware.pixel.display.Priority;
 import com.google.hardware.pixel.display.PwmMode;
@@ -378,6 +385,7 @@ interface IDisplay {
      * enum irc_mode - possible IRC states
      *                 @IRC_FLAT_DEFAULT: IR compensation on (default configuration)
      *                 @IRC_OFF: IR compensation off, to allow for maximum brightness in outdoor sun
+     *                 @PEAK_LUMINANCE : make brightness to peak luminance state in outdoor sun
      */
     void setIrcMode(in IrcMode mode);
 
@@ -391,4 +399,98 @@ interface IDisplay {
      * @return errno if there was a problem with the request, zero if successful
      */
     int setCvMode(in boolean enabled, in int intensity);
+
+    /**
+     * Set MinMode
+     *
+     * @param active
+     * @return errno if there was a problem with the request, zero if successful
+     */
+    int setMinMode(in boolean active);
+
+    /**
+     * Return the Irc Mode capability for the platform.
+     *
+     * @return IrcModeCapability which describes the Irc Mode capability for the platform.
+     */
+    IrcModeCapability getIrcModeCapability();
+
+    /**
+     * Creates and returns a new observer for the display histogram.
+     *
+     * The IHistogramCallback object provided here will be used by the displayHAL
+     * to send histogram events back to the observer.
+     *
+     * @param name A unique identifier for the histogram observer.
+     * @param callback The IHistogramCallback object.
+     * @return The newly created histogram observer.
+     */
+    IHistogramObserver createHistogramObserver(in String name, in IHistogramCallback callback);
+
+    /**
+     * Set feature flag
+     *
+     * The setFeatureFlag will be called by display client (e.g., dcservice), and the flag will
+     * be applied for the whole device. That is, we'll enable (or disable) the feature for
+     * primary and secondary display at the same time.
+     *
+     * @param updatedFlag. The flag contains the feature id and its value. When its value is
+     *                     true (false), the corresponding feature will be enabled (disabled).
+     */
+    void setFeatureFlag(in DisplayFeatureFlag updatedFlag);
+
+    /**
+     * Register the callback function for a display mode request
+     *
+     * @param callback instance of the IDisplayDisplayModeRequestCallback
+     */
+    void registerDisplayModeRequestCallback(in IDisplayDisplayModeRequestCallback callback);
+
+    /**
+     * Set Display Spread Spectrum Clock (SSC).
+     *
+     * Enables or disables Spread Spectrum Clocking on the display panel. This can be
+     * used to reduce EMI interference.The SSC helps reduce the Electromagnetic Interference
+     * (EMI) between Display Serial Interface (DSI) clocks and other subsystems like RF band.
+     *
+     * @param enable true to enable SSC, false to disable.
+     */
+    oneway void setDisplaySsc(in boolean enable);
+
+    /**
+     * Set the preferred display frequencies.
+     *
+     * Provides a list of preferred display clock frequencies to the HAL. The HAL will
+     * attempt to configure the display to use one of the frequencies from this list.
+     * The frequencies are always provided in KHz.
+     *
+     * @param configType The type of display configuration, which informs the HAL about
+     *     the target clock and any necessary internal unit conversions.
+     * @param freqsKHz An array of preferred frequencies in KHz.
+     */
+    oneway void setPreferredDisplayFreq(DisplayConfigType configType, in int[] freqsKHz);
+
+    /**
+     * Set Telemetry Logging Enabled
+     *
+     * @param enabled true to arm the telemetry reporter for a single snapshot,
+     *                false to disable.
+     */
+    void setScreenContextLoggingEnabled(in boolean enabled);
+
+    /**
+     * Return true if the HWC requires an unconditional lux stream for features like
+     * Lite VRR and Ambient TM.
+     *
+     * @return true if HWC requires unconditional lux stream.
+     */
+    boolean isLuxStreamRequested();
+
+    /**
+     * Passes system telemetry to the HAL so HWC can make decisions to allow
+     * HWC to account for them when making decisions for various policies.
+     *
+     * @param params system telemetry state.
+     */
+    void setDeviceOperatingConditions(in DeviceOperatingConditions params);
 }
