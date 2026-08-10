@@ -17,8 +17,9 @@
 package com.google.hardware.pixel.display;
 import android.hardware.common.NativeHandle;
 import android.hardware.graphics.common.Rect;
-import com.google.hardware.pixel.display.DisplayFeatureFlag;
+import com.google.hardware.pixel.display.DeviceOperatingConditions;
 import com.google.hardware.pixel.display.DisplayConfigType;
+import com.google.hardware.pixel.display.DisplayFeatureFlag;
 import com.google.hardware.pixel.display.DisplayStats;
 import com.google.hardware.pixel.display.DozeType;
 import com.google.hardware.pixel.display.HbmState;
@@ -26,14 +27,13 @@ import com.google.hardware.pixel.display.HistogramCapability;
 import com.google.hardware.pixel.display.HistogramConfig;
 import com.google.hardware.pixel.display.HistogramErrorCode;
 import com.google.hardware.pixel.display.HistogramPos;
-import com.google.hardware.pixel.display.IDisplayProximitySensorCallback;
 import com.google.hardware.pixel.display.IDisplayDisplayModeRequestCallback;
+import com.google.hardware.pixel.display.IDisplayProximitySensorCallback;
 import com.google.hardware.pixel.display.IHistogramCallback;
 import com.google.hardware.pixel.display.IHistogramObserver;
 import com.google.hardware.pixel.display.IrcMode;
 import com.google.hardware.pixel.display.IrcModeCapability;
 import com.google.hardware.pixel.display.LbeState;
-import com.google.hardware.pixel.display.DeviceOperatingConditions;
 import com.google.hardware.pixel.display.PanelCalibrationStatus;
 import com.google.hardware.pixel.display.Priority;
 import com.google.hardware.pixel.display.PwmMode;
@@ -493,4 +493,11 @@ interface IDisplay {
      * @param params system telemetry state.
      */
     void setDeviceOperatingConditions(in DeviceOperatingConditions params);
+
+    /**
+     * Set Display Min Refresh Rate
+     *
+     * @param rate (frame per second).
+     */
+    void setMinRefreshRate(in int rate);
 }
